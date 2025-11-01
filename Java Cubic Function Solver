@@ -1,0 +1,489 @@
+import java.util.Scanner;
+
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner bucky=new Scanner(System.in);
+		int choice;
+		double a;
+		int  b, c, d;
+
+
+		System.out.println("A Cubic function in a form of f(x)=ax^3 +bx^2 +cx +d");
+		System.out.print("Enter the value of a:");
+		a=bucky.nextDouble();
+		System.out.print("Enter the value of b:");
+		b=bucky.nextInt();
+		System.out.print("Enter the value of c:");
+		c=bucky.nextInt();
+		System.out.print("Enter the value of d:");
+		d=bucky.nextInt();
+
+		if(b==0) {
+
+			System.out.println("f(x)="+a+"x^3 +("+c+")x +("+d+")");
+
+
+		} else if(c==0) {
+
+			System.out.println("f(x)="+a+"x^3 +("+b+")x^2 +("+d+")");
+
+		} else if(d==0) {
+
+
+			System.out.println("f(x)="+a+"x^3 +("+b+")x^2 +("+c+")x");
+
+		} else {
+
+			System.out.println("f(x)="+a+"x^3 +("+b+")x^2 +("+c+")x +("+d+")");
+
+		}
+
+
+
+
+		do {
+
+			System.out.println("\nPlz choose the Option ");
+			System.out.println("1. option 1:y intercept ");
+			System.out.println("2. option 2:x intercepts ");
+			System.out.println("3. option 3:Turning points ");
+			System.out.println("4. option 4:Inflection pts ");
+			System.out.println("5. Exit");
+			System.out.print("Plz choose between 1,2,3,4 and 5: ");
+			choice=bucky.nextInt();
+
+			switch(choice) {
+			case 1:
+				System.out.println("\nWelcome to option 1 ");
+				//Add ur code here
+				double x,y;
+
+
+				y=d;
+
+				if(b==0) {
+					System.out.println("f(x)="+a+"x^3 +("+c+")x +("+d+")");
+					System.out.println("f(0)="+a+"(0)^3 +("+c+")(0) +("+d+")");
+					System.out.println("f(0)="+d);
+					System.out.println("(0;"+d+")");
+
+				} else if(c==0) {
+					System.out.println("f(x)="+a+"x^3 +"+b+"x^2 +("+d+")");
+					System.out.println("f(0)="+a+"(0)^3 +("+b+")(0)^2 +("+d+")");
+					System.out.println("f(0)="+d);
+					System.out.println("(0;"+d+")");
+
+				} else if(d==0) {
+					System.out.println("f(x)="+a+"x^3 +("+b+")x^2 +("+c+")x");
+					System.out.println("f(0)="+a+"(0)^3 +("+b+")(0)x^2 +("+c+")(0)");
+					System.out.println("f(0)="+d);
+					System.out.println("(0;"+d+")");
+
+
+
+
+				} else {
+
+
+
+					System.out.println("f(x)="+a+"x^3 +("+b+")x^2 +("+c+")x +("+d+")");
+					System.out.println("f(0)="+a+"(0)^3 +("+b+")(0)^2 +("+c+")(0) +("+d+")");
+					System.out.println("y=f(0)="+y);
+					System.out.println("(0;"+y+")");
+
+				}
+
+				break;
+			case 2:
+				System.out.println("\nWelcome to option 2 ");
+				//Add ur code here
+				double  f, k, e, i;
+				double x1, x2, delta1, delta, yf;
+				System.out.println("Finding the  x intercepts");
+
+
+
+
+
+
+				if(d==0) {
+
+					System.out.println("For the x intercepts y=f(x)=0 ");
+					System.out.println("0="+a+"x^3 +("+b+")x^2 +("+c+")x");
+					System.out.println("0=x("+a+"x^2 +("+b+")x +("+c+"))");
+					System.out.println("x=0 ; 0="+a+"x^2 +("+b+")x +("+c+")");
+
+					delta=Math.pow(b,2)-4*a*c;
+					x1=(-b+Math.sqrt(delta))/(2*a);
+					x2=(-b-Math.sqrt(delta))/(2*a);
+
+
+					if(delta<0) {
+						System.out.println("0="+a+"x^2 +("+b+")x +("+c+")");
+						System.out.println("Roots are unreal ");
+						System.out.println("x=0 only ");
+						System.out.println("(0;0)");
+
+					} else {
+
+						System.out.println("Other Answers are x="+x1+ " ,x="+x2);
+						System.out.println("("+0+";0) ,("+x1+";0) and ("+x2+";0)");
+
+					}
+
+				} else {
+
+
+					do {
+
+
+						System.out.print("\nEnter the value of a factor: ");
+						f=bucky.nextDouble();
+
+
+
+
+						x=f;
+						e=d/-f;
+						k=b+f*a;
+						delta1=Math.pow(k,2)-4*a*e;
+
+						yf=a*Math.pow(f,3)+b*Math.pow(f,2)+c*f+d;
+
+						if(yf !=0) {
+
+							System.out.println("The factor is Invalid ");
+
+						} else if(yf ==0) {
+
+
+							if(b==0) {
+
+								System.out.println("For the x intercepts y=f(x)=0 ");
+								System.out.println("0="+a+"x^3 +("+c+")x +("+d+")");
+								System.out.println("0=(x +("+-f+"))("+a+"x^2 +kx +("+d/-f+"))");
+								System.out.println(+-f*a+"x^2 +kx^2="+b+"x^2");
+								System.out.println(+-f*a+"+k="+b);
+								System.out.println("k="+(b+f*a));
+
+								System.out.println("0="+a+"x^2 +("+k+")x +("+e+")");
+
+								x1=(-k+Math.sqrt(delta1))/(2*a);
+								x2=(-k-Math.sqrt(delta1))/(2*a);
+
+								if(delta1<0) {
+									System.out.println("Roots are unreal ");
+									System.out.println("x="+f+" 0nly");
+									System.out.println("("+f+";0)");
+
+								} else {
+
+									System.out.println("x="+x1+" and x="+x2);
+									System.out.println("The answers are as follows ,x="+f+" ,x="+x1+" and x="+x2);
+									System.out.println("("+f+";0) ,("+x1+";0) and ("+x2+";0)");
+								}
+
+							}  else if(c==0) {
+
+								System.out.println("For the x intercepts y=f(x)=0 ");
+								System.out.println("0="+a+"x^3 +("+b+")x^2 +("+d+")");
+								System.out.println("0=(x +("+-f+"))("+a+"x^2 +kx +("+d/-f+"))");
+								System.out.println(+-f*a+"x^2 +kx^2="+b+"x^2");
+								System.out.println(+-f*a+"+k="+b);
+								System.out.println("k="+(b+f*a));
+
+								System.out.println("0="+a+"x^2 +("+k+")x +("+e+")");
+
+								x1=(-k+Math.sqrt(delta1))/(2*a);
+								x2=(-k-Math.sqrt(delta1))/(2*a);
+
+								if(delta1<0) {
+									System.out.println("Roots are unreal ");
+									System.out.println("x="+f+" 0nly");
+									System.out.println("("+f+";0)");
+
+								} else {
+
+
+
+									System.out.println("x="+x1+" and x="+x2);
+									System.out.println("The answers are as follows ,x="+f+" ,x="+x1+" and x="+x2);
+									System.out.println("("+f+";0) ,("+x1+";0) and ("+x2+";0)");
+								}
+
+
+							}  else  if(k==0) {
+
+
+								System.out.println("For the x intercepts y=f(x)=0 ");
+								System.out.println("0="+a+"x^3 +("+b+")x^2 +("+c+")x +("+d+")");
+
+
+								System.out.println("0=(x +("+-f+"))("+a+"x^2 +kx +("+d/-f+"))");
+								System.out.println(+-f*a+"x^2 +kx^2="+b+"x^2");
+								System.out.println(+-f*a+"+k="+b);
+								System.out.println("k="+(b+f*a));
+								System.out.println("0=(x +("+f+"))("+a+"x^2 +("+e+"))");
+								System.out.println("0="+a+"x^2 +("+e+")");
+
+								i=e/a;
+
+								if(i>0) {
+									System.out.println("Roots are unreal ");
+									System.out.println("x="+f+" only");
+									System.out.println("("+f+";0)");
+
+								}
+								else {
+
+									x1=Math.sqrt(-e/a);
+									x2=-Math.sqrt(-e/a);
+
+									System.out.println("x="+x1+" ,x="+x2);
+									System.out.println("x="+f+ " ,x="+x1+" and x="+(x2));
+									System.out.println("("+f+";0) ,("+x1+";0) and ("+x2+";0)");
+
+								}
+							}
+
+
+							else {
+
+								System.out.println("For the x intercepts y=f(x)=0 ");
+								System.out.println("0="+a+"x^3 +("+b+")x^2 +("+c+")x +("+d+")");
+								System.out.println("\n0=(x +("+-f+"))("+a+"x^2 +kx +("+d/-f+"))");
+								System.out.println(+-f*a+"x^2 +kx^2="+b+"x^2");
+								System.out.println(+-f*a+"+k="+b);
+								System.out.println("k="+(b+f*a));
+
+								System.out.println("0="+a+"x^2 +("+k+")x +("+e+")");
+
+								x1=(-k+Math.sqrt(delta1))/(2*a);
+								x2=(-k-Math.sqrt(delta1))/(2*a);
+
+								if(delta1<0) {
+
+									System.out.println("Roots are unreal ");
+									System.out.println("x="+f+" only");
+									System.out.println("("+f+";0)");
+
+								} else {
+
+									System.out.println("x="+x1+" and x="+x2);
+									System.out.println("The answers are as follows ,x="+f+" ,x="+x1+" and x="+x2);
+									System.out.println("("+f+";0) ,("+x1+";0) and ("+x2+";0)");
+
+
+
+								}
+
+							}
+
+						}
+					} while(yf !=0);
+
+				}
+
+				break;
+			case 3:
+				System.out.println("\nWelcome to option 3 ");
+				//Add ur code here
+				System.out.println("For the turning points");
+				double root1, root2, delta2, yroot1, yroot2;
+				double j;
+
+
+
+				if(b==0) {
+					System.out.println("f(x)="+a+"x^3 +("+c+")x +("+d+")");
+					System.out.println("f'(x)="+3*a+"x^2 +("+c+")");
+					System.out.println("0="+3*a+"x^2 +("+c+")");
+
+
+					j=c/(3*a);
+
+
+					if(j>0) {
+						System.out.println("No real roots ");
+
+					} else {
+
+
+
+						root1=-Math.sqrt(-c/(3*a));
+						root2=Math.sqrt(-c/(3*a));
+
+						System.out.println("x="+root1+" ,x="+root2);
+
+						yroot1=a*Math.pow(root1,3)+c*root1+d;
+						yroot2=a*Math.pow(root2,3)+c*root2+d;
+
+						System.out.println("f("+root1+")="+yroot1);
+						System.out.println("f("+root2+")="+yroot2);
+
+						System.out.println("("+root1+";"+yroot1+") ,("+root2+";"+yroot2+")");
+
+
+					}
+
+				} else if(c==0) {
+					System.out.println("f(x)="+a+"x^3 +("+b+")x^2 +("+d+")");
+					System.out.println("f'(x)="+3*a+"x^2 +("+2*b+")x");
+					System.out.println("0="+3*a+"x^2 +("+2*b+")x");
+					System.out.println("0=x("+3*a+"x +("+2*b+"))");
+					System.out.println("x=0 ,0="+3*a+"x +("+2*b+")");
+
+					root2=-(2*b)/(3*a);
+
+					System.out.println("x=0 ,x="+root2);
+
+					yroot2=a*Math.pow(root2,3)+b*Math.pow(root2,2)+d;
+
+					System.out.println("f("+root2+")="+yroot2);
+					System.out.println("(0;"+d+"), ("+root2+";"+yroot2+")");
+
+
+
+
+				} else if(d==0) {
+					System.out.println("f'(x)="+3*a+"x^2 +("+2*b+")x +("+c+")");
+					System.out.println("0="+3*a+"x^2 +("+2*b+")x +("+c+")");
+
+
+					delta2=Math.pow(2*b,2)-4*(3*a)*(c);
+
+					if(delta2<0) {
+						System.out.println("The roots are not real ");
+
+
+
+					} else {
+
+
+
+						root1=(-(2*b)+Math.sqrt(delta2))/(2*(3*a));
+						root2=(-(2*b)-Math.sqrt(delta2))/(2*(3*a));
+
+						System.out.println("x="+root1+" and x="+root2);
+
+						yroot1=a*Math.pow(root1,3)+b*Math.pow(root1,2)+c*root1+d;
+						yroot2=a*Math.pow(root2,3)+b*Math.pow(root2,2)+c*root2+d;
+						System.out.println("f("+root1+")="+yroot1);
+						System.out.println("f("+root2+")="+yroot2);
+						System.out.println("("+root1+";"+yroot1+") and ("+root2+";"+yroot2+")");
+
+					}
+
+
+				} else {
+
+					System.out.println("f(x)="+a+"x^3 +("+b+")x^2 +("+c+")x +("+d+")");
+					System.out.println("f'(x)="+3*a+"x^2 +("+2*b+")x +("+c+")");
+					System.out.println("0="+3*a+"x^2 +("+2*b+")x +("+c+")");
+
+
+					delta2=Math.pow(2*b,2)-4*(3*a)*(c);
+
+					if(delta2<0) {
+						System.out.println("The roots are not real ");
+
+					} else {
+
+
+
+
+
+						root1=(-(2*b)+Math.sqrt(delta2))/(2*(3*a));
+						root2=(-(2*b)-Math.sqrt(delta2))/(2*(3*a));
+
+						System.out.println("x="+root1+" and x="+root2);
+
+						yroot1=a*Math.pow(root1,3)+b*Math.pow(root1,2)+c*root1+d;
+						yroot2=a*Math.pow(root2,3)+b*Math.pow(root2,2)+c*root2+d;
+						System.out.println("f("+root1+")="+yroot1);
+						System.out.println("f("+root2+")="+yroot2);
+						System.out.println("("+root1+";"+yroot1+") and ("+root2+";"+yroot2+")");
+
+					}
+
+				}
+				break;
+			case 4:
+				System.out.println("\nWelcome to option 4 ");
+				//Add ur code here
+				System.out.println("For the Inflection coordinates ");
+				double root3, yroot3;
+
+
+				if(b==0) {
+					System.out.println("f(x)="+a+"x^3 +("+c+")x +("+d+")");
+					System.out.println("f'(x)="+3*a+"x^2 +("+c+")");
+					System.out.println("f''(x)="+6*a+"x");
+					System.out.println("0="+6*a+"x");
+					System.out.println("x=0");
+					System.out.println("f(0)="+d);
+					System.out.println("(0;"+d+")");
+
+				} else if(c==0) {
+					System.out.println("f(x)="+a+"x^3 +("+b+")x^2 +("+d+")");
+					System.out.println("f'(x)="+3*a+"x^2 +("+2*b+")x");
+					System.out.println("f''(x)="+6*a+"x +("+2*b+")");
+					System.out.println("0="+6*a+"x +("+2*b+")");
+
+					root3=-b/(3*a);
+
+					System.out.println("x="+root3);
+
+					yroot3=a*Math.pow(root3,3)+b*Math.pow(root3,2)+d;
+
+					System.out.println("f("+root3+")="+yroot3);
+
+				} else if(d==0) {
+					System.out.println("f'(x)="+3*a+"x^2 +("+2*b+")x +("+c+")");
+					System.out.println("f''(x)="+6*a+"x +("+2*b+")");
+					System.out.println("0="+6*a+"x +("+2*b+")");
+
+					root3=-b/(3*a);
+
+					System.out.println("x="+root3);
+
+					yroot3=a*Math.pow(root3,3)+b*Math.pow(root3,2)+c*root3;
+
+					System.out.println("f("+root3+")="+yroot3);
+
+				} else {
+
+					System.out.println("f(x)="+a+"x^3 +("+b+")x^2 +("+c+")x +("+d+")");
+					System.out.println("f'(x)="+3*a+"x^2 +("+2*b+")x +("+c+")");
+					System.out.println("f''(x)="+6*a+"x +("+2*b+")");
+					System.out.println("0="+6*a+"x +("+2*b+")");
+					System.out.println(+(-2*b)+"="+6*a+"x");
+
+					root3=-b/(3*a);
+					System.out.println("x="+root3);
+
+					yroot3=a*Math.pow(root3,3)+b*Math.pow(root3,2)+c*root3+d;
+					System.out.println("f("+root3+")="+yroot3);
+					System.out.println("("+root3+";"+yroot3+")");
+
+				}
+
+				break;
+			case 5:
+				System.out.println("\nProgramme finished ,Exit ");
+				break;
+			default:
+				System.out.println("\nInvalid choice , plz choose between 1,2,3,4 and 5 ");
+
+
+			}
+
+		} while(choice !=5);
+
+		//Close the bucky
+		bucky.close();
+
+
+	}
+}
